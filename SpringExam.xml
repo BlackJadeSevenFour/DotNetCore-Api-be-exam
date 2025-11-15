@@ -1,0 +1,564 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>SpringExam</name>
+    </assembly>
+    <members>
+        <member name="T:SpringExam.Controllers.ExamsController">
+            <summary>
+            Exams API controller
+            </summary>
+        </member>
+        <member name="M:SpringExam.Controllers.ExamsController.GetExams">
+            <summary>
+            Get all exams
+            </summary>
+            <returns>Collection of exams</returns>
+            <response code="200">Returns the list of exams</response>
+        </member>
+        <member name="M:SpringExam.Controllers.ExamsController.GetExam(System.String)">
+            <summary>
+            Get exam by id
+            </summary>
+            <param name="id">Exam id</param>
+            <returns>Exam details</returns>
+            <response code="200">Returns the requested exam</response>
+            <response code="404">Exam not found</response>
+        </member>
+        <member name="M:SpringExam.Controllers.ExamsController.GetExamByNumber(System.Int32)">
+            <summary>
+            Get exam by number
+            </summary>
+            <param name="number">Exam number</param>
+            <returns>Exam details</returns>
+            <response code="200">Returns the requested exam</response>
+            <response code="404">Exam not found</response>
+        </member>
+        <member name="M:SpringExam.Controllers.ExamsController.CreateExam(SpringExam.Dtos.CreateExamDto)">
+            <summary>
+            Create a new exam
+            </summary>
+            <param name="createExamDto">Exam data</param>
+            <returns>Created exam</returns>
+            <response code="201">Exam created successfully</response>
+            <response code="400">Invalid exam data</response>
+        </member>
+        <member name="M:SpringExam.Controllers.ExamsController.UpdateExam(System.String,SpringExam.Dtos.UpdateExamDto)">
+            <summary>
+            Update an existing exam
+            </summary>
+            <param name="id">Exam id</param>
+            <param name="updateExamDto">Updated exam data</param>
+            <returns>Updated exam</returns>
+            <response code="200">Exam updated successfully</response>
+            <response code="400">Invalid exam data</response>
+            <response code="404">Exam not found</response>
+        </member>
+        <member name="M:SpringExam.Controllers.ExamsController.DeleteExam(System.String)">
+            <summary>
+            Delete exam by id
+            </summary>
+            <param name="id">Exam id</param>
+            <returns>No content</returns>
+            <response code="204">Exam deleted successfully</response>
+            <response code="404">Exam not found</response>
+        </member>
+        <member name="M:SpringExam.Controllers.ExamsController.DeleteExamByNumber(System.Int32)">
+            <summary>
+            Delete exam by number
+            </summary>
+            <param name="number">Exam number</param>
+            <returns>No content</returns>
+            <response code="204">Exam deleted successfully</response>
+            <response code="404">Exam not found</response>
+        </member>
+        <member name="M:SpringExam.Controllers.ExamsController.GetExamCount">
+            <summary>
+            Get exam count
+            </summary>
+            <returns>Total count of exams</returns>
+            <response code="200">Returns the count</response>
+        </member>
+        <member name="T:SpringExam.Data.DbSeeder">
+            <summary>
+            Database seeder for initial data - DEPRECATED: Use MongoDbSeeder instead
+            </summary>
+        </member>
+        <member name="T:SpringExam.Data.MongoDbContext">
+            <summary>
+            MongoDB context for database operations
+            </summary>
+        </member>
+        <member name="P:SpringExam.Data.MongoDbContext.Exams">
+            <summary>
+            Exams collection
+            </summary>
+        </member>
+        <member name="M:SpringExam.Data.MongoDbContext.DropAllCollections">
+            <summary>
+            Drop all collections (for testing/reset purposes)
+            </summary>
+        </member>
+        <member name="M:SpringExam.Data.MongoDbContext.CreateIndexesAsync">
+            <summary>
+            Create indexes for better performance
+            </summary>
+        </member>
+        <member name="M:SpringExam.Data.MongoDbContext.CreateCollectionsIfNotExistAsync">
+            <summary>
+            Create collections if they don't exist
+            </summary>
+        </member>
+        <member name="T:SpringExam.Data.MongoDbSeeder">
+            <summary>
+            MongoDB database seeder with mock data
+            </summary>
+        </member>
+        <member name="M:SpringExam.Data.MongoDbSeeder.SeedAsync(SpringExam.Data.MongoDbContext)">
+            <summary>
+            Seed the MongoDB database with sample exams
+            </summary>
+        </member>
+        <member name="M:SpringExam.Data.MongoDbSeeder.GenerateMockExams">
+            <summary>
+            Generate realistic mock exam data
+            </summary>
+        </member>
+        <member name="T:SpringExam.Dtos.ExamDto">
+            <summary>
+            Exam DTO for read operations
+            </summary>
+        </member>
+        <member name="P:SpringExam.Dtos.ExamDto.Id">
+            <summary>
+            Exam unique identifier
+            </summary>
+        </member>
+        <member name="P:SpringExam.Dtos.ExamDto.Number">
+            <summary>
+            Running number for the exam question
+            </summary>
+        </member>
+        <member name="P:SpringExam.Dtos.ExamDto.Question">
+            <summary>
+            Exam question title/description
+            </summary>
+        </member>
+        <member name="P:SpringExam.Dtos.ExamDto.Option1">
+            <summary>
+            Option 1
+            </summary>
+        </member>
+        <member name="P:SpringExam.Dtos.ExamDto.Option2">
+            <summary>
+            Option 2
+            </summary>
+        </member>
+        <member name="P:SpringExam.Dtos.ExamDto.Option3">
+            <summary>
+            Option 3
+            </summary>
+        </member>
+        <member name="P:SpringExam.Dtos.ExamDto.Option4">
+            <summary>
+            Option 4
+            </summary>
+        </member>
+        <member name="P:SpringExam.Dtos.ExamDto.CreatedAt">
+            <summary>
+            Exam creation date
+            </summary>
+        </member>
+        <member name="P:SpringExam.Dtos.ExamDto.UpdatedAt">
+            <summary>
+            Exam last update date
+            </summary>
+        </member>
+        <member name="T:SpringExam.Dtos.CreateExamDto">
+            <summary>
+            Exam DTO for create operations
+            </summary>
+        </member>
+        <member name="P:SpringExam.Dtos.CreateExamDto.Question">
+            <summary>
+            Exam question title/description
+            </summary>
+        </member>
+        <member name="P:SpringExam.Dtos.CreateExamDto.Option1">
+            <summary>
+            Option 1
+            </summary>
+        </member>
+        <member name="P:SpringExam.Dtos.CreateExamDto.Option2">
+            <summary>
+            Option 2
+            </summary>
+        </member>
+        <member name="P:SpringExam.Dtos.CreateExamDto.Option3">
+            <summary>
+            Option 3
+            </summary>
+        </member>
+        <member name="P:SpringExam.Dtos.CreateExamDto.Option4">
+            <summary>
+            Option 4
+            </summary>
+        </member>
+        <member name="T:SpringExam.Dtos.UpdateExamDto">
+            <summary>
+            Exam DTO for update operations
+            </summary>
+        </member>
+        <member name="P:SpringExam.Dtos.UpdateExamDto.Question">
+            <summary>
+            Exam question title/description
+            </summary>
+        </member>
+        <member name="P:SpringExam.Dtos.UpdateExamDto.Option1">
+            <summary>
+            Option 1
+            </summary>
+        </member>
+        <member name="P:SpringExam.Dtos.UpdateExamDto.Option2">
+            <summary>
+            Option 2
+            </summary>
+        </member>
+        <member name="P:SpringExam.Dtos.UpdateExamDto.Option3">
+            <summary>
+            Option 3
+            </summary>
+        </member>
+        <member name="P:SpringExam.Dtos.UpdateExamDto.Option4">
+            <summary>
+            Option 4
+            </summary>
+        </member>
+        <member name="T:SpringExam.Mapping.AutoMapperProfile">
+            <summary>
+            AutoMapper profile for entity-DTO mappings
+            </summary>
+        </member>
+        <member name="T:SpringExam.Middleware.GlobalExceptionHandlingMiddleware">
+            <summary>
+            Global exception handling middleware
+            </summary>
+        </member>
+        <member name="T:SpringExam.Middleware.RequestLoggingMiddleware">
+            <summary>
+            Request logging middleware
+            </summary>
+        </member>
+        <member name="T:SpringExam.Models.Exam">
+            <summary>
+            Exam/Question entity model for MongoDB
+            </summary>
+        </member>
+        <member name="P:SpringExam.Models.Exam.Id">
+            <summary>
+            Exam unique identifier (MongoDB ObjectId)
+            </summary>
+        </member>
+        <member name="P:SpringExam.Models.Exam.Number">
+            <summary>
+            Running number for the exam question
+            </summary>
+        </member>
+        <member name="P:SpringExam.Models.Exam.Question">
+            <summary>
+            Exam question title/description
+            </summary>
+        </member>
+        <member name="P:SpringExam.Models.Exam.Option1">
+            <summary>
+            Option 1
+            </summary>
+        </member>
+        <member name="P:SpringExam.Models.Exam.Option2">
+            <summary>
+            Option 2
+            </summary>
+        </member>
+        <member name="P:SpringExam.Models.Exam.Option3">
+            <summary>
+            Option 3
+            </summary>
+        </member>
+        <member name="P:SpringExam.Models.Exam.Option4">
+            <summary>
+            Option 4
+            </summary>
+        </member>
+        <member name="P:SpringExam.Models.Exam.CreatedAt">
+            <summary>
+            Exam creation date
+            </summary>
+        </member>
+        <member name="P:SpringExam.Models.Exam.UpdatedAt">
+            <summary>
+            Exam last update date
+            </summary>
+        </member>
+        <member name="T:SpringExam.Repositories.Interfaces.IExamRepository">
+            <summary>
+            Interface for Exam repository operations
+            </summary>
+        </member>
+        <member name="M:SpringExam.Repositories.Interfaces.IExamRepository.GetAllAsync">
+            <summary>
+            Get all exams
+            </summary>
+        </member>
+        <member name="M:SpringExam.Repositories.Interfaces.IExamRepository.GetAllExamsSortedAsync">
+            <summary>
+            Get all exams sorted by number
+            </summary>
+            <returns>Collection of exams</returns>
+        </member>
+        <member name="M:SpringExam.Repositories.Interfaces.IExamRepository.GetByIdAsync(System.String)">
+            <summary>
+            Get exam by id
+            </summary>
+        </member>
+        <member name="M:SpringExam.Repositories.Interfaces.IExamRepository.GetByNumberAsync(System.Int32)">
+            <summary>
+            Get exam by number
+            </summary>
+        </member>
+        <member name="M:SpringExam.Repositories.Interfaces.IExamRepository.FindAsync(System.Linq.Expressions.Expression{System.Func{SpringExam.Models.Exam,System.Boolean}})">
+            <summary>
+            Find exams matching predicate
+            </summary>
+        </member>
+        <member name="M:SpringExam.Repositories.Interfaces.IExamRepository.CreateAsync(SpringExam.Models.Exam)">
+            <summary>
+            Create a new exam
+            </summary>
+        </member>
+        <member name="M:SpringExam.Repositories.Interfaces.IExamRepository.UpdateAsync(System.String,SpringExam.Models.Exam)">
+            <summary>
+            Update an existing exam
+            </summary>
+        </member>
+        <member name="M:SpringExam.Repositories.Interfaces.IExamRepository.DeleteAsync(System.String)">
+            <summary>
+            Delete exam by id
+            </summary>
+        </member>
+        <member name="M:SpringExam.Repositories.Interfaces.IExamRepository.GetNextExamNumberAsync">
+            <summary>
+            Get the next available exam number
+            </summary>
+            <returns>Next exam number</returns>
+        </member>
+        <member name="M:SpringExam.Repositories.Interfaces.IExamRepository.ReorderExamNumbersAsync(System.Int32)">
+            <summary>
+            Reorder exam numbers after deletion
+            </summary>
+            <param name="startNumber">Number to start reordering from</param>
+            <returns>Task</returns>
+        </member>
+        <member name="M:SpringExam.Repositories.Interfaces.IExamRepository.DeleteExamByNumberAsync(System.Int32)">
+            <summary>
+            Delete exam by number and reorder remaining exams
+            </summary>
+            <param name="number">Exam number to delete</param>
+            <returns>True if deleted successfully</returns>
+        </member>
+        <member name="M:SpringExam.Repositories.Interfaces.IExamRepository.ExistsAsync(System.String)">
+            <summary>
+            Check if exam exists by id
+            </summary>
+        </member>
+        <member name="M:SpringExam.Repositories.Interfaces.IExamRepository.CountAsync">
+            <summary>
+            Count exams
+            </summary>
+        </member>
+        <member name="T:SpringExam.Repositories.MongoExamRepository">
+            <summary>
+            MongoDB implementation of Exam repository
+            </summary>
+        </member>
+        <member name="M:SpringExam.Repositories.MongoExamRepository.GetAllAsync">
+            <summary>
+            Get all exams
+            </summary>
+        </member>
+        <member name="M:SpringExam.Repositories.MongoExamRepository.GetAllExamsSortedAsync">
+            <summary>
+            Get all exams sorted by number
+            </summary>
+        </member>
+        <member name="M:SpringExam.Repositories.MongoExamRepository.GetByIdAsync(System.String)">
+            <summary>
+            Get exam by id
+            </summary>
+        </member>
+        <member name="M:SpringExam.Repositories.MongoExamRepository.GetByNumberAsync(System.Int32)">
+            <summary>
+            Get exam by number
+            </summary>
+        </member>
+        <member name="M:SpringExam.Repositories.MongoExamRepository.FindAsync(System.Linq.Expressions.Expression{System.Func{SpringExam.Models.Exam,System.Boolean}})">
+            <summary>
+            Find exams matching predicate
+            </summary>
+        </member>
+        <member name="M:SpringExam.Repositories.MongoExamRepository.CreateAsync(SpringExam.Models.Exam)">
+            <summary>
+            Create a new exam
+            </summary>
+        </member>
+        <member name="M:SpringExam.Repositories.MongoExamRepository.UpdateAsync(System.String,SpringExam.Models.Exam)">
+            <summary>
+            Update an existing exam
+            </summary>
+        </member>
+        <member name="M:SpringExam.Repositories.MongoExamRepository.DeleteAsync(System.String)">
+            <summary>
+            Delete exam by id
+            </summary>
+        </member>
+        <member name="M:SpringExam.Repositories.MongoExamRepository.GetNextExamNumberAsync">
+            <summary>
+            Get the next available exam number
+            </summary>
+        </member>
+        <member name="M:SpringExam.Repositories.MongoExamRepository.ReorderExamNumbersAsync(System.Int32)">
+            <summary>
+            Reorder exam numbers after deletion
+            </summary>
+        </member>
+        <member name="M:SpringExam.Repositories.MongoExamRepository.DeleteExamByNumberAsync(System.Int32)">
+            <summary>
+            Delete exam by number and reorder remaining exams
+            </summary>
+        </member>
+        <member name="M:SpringExam.Repositories.MongoExamRepository.ExistsAsync(System.String)">
+            <summary>
+            Check if exam exists by id
+            </summary>
+        </member>
+        <member name="M:SpringExam.Repositories.MongoExamRepository.CountAsync">
+            <summary>
+            Count exams
+            </summary>
+        </member>
+        <member name="T:SpringExam.Services.Interfaces.IExamService">
+            <summary>
+            Interface for Exam service operations
+            </summary>
+        </member>
+        <member name="M:SpringExam.Services.Interfaces.IExamService.GetAllExamsAsync">
+            <summary>
+            Get all exams sorted by number
+            </summary>
+            <returns>Collection of exam DTOs</returns>
+        </member>
+        <member name="M:SpringExam.Services.Interfaces.IExamService.GetExamByIdAsync(System.String)">
+            <summary>
+            Get exam by id
+            </summary>
+            <param name="id">Exam id</param>
+            <returns>Exam DTO if found, null otherwise</returns>
+        </member>
+        <member name="M:SpringExam.Services.Interfaces.IExamService.GetExamByNumberAsync(System.Int32)">
+            <summary>
+            Get exam by number
+            </summary>
+            <param name="number">Exam number</param>
+            <returns>Exam DTO if found, null otherwise</returns>
+        </member>
+        <member name="M:SpringExam.Services.Interfaces.IExamService.CreateExamAsync(SpringExam.Dtos.CreateExamDto)">
+            <summary>
+            Create a new exam
+            </summary>
+            <param name="createExamDto">Exam creation data</param>
+            <returns>Created exam DTO</returns>
+        </member>
+        <member name="M:SpringExam.Services.Interfaces.IExamService.UpdateExamAsync(System.String,SpringExam.Dtos.UpdateExamDto)">
+            <summary>
+            Update an existing exam
+            </summary>
+            <param name="id">Exam id</param>
+            <param name="updateExamDto">Updated exam data</param>
+            <returns>Updated exam DTO if found, null otherwise</returns>
+        </member>
+        <member name="M:SpringExam.Services.Interfaces.IExamService.DeleteExamAsync(System.String)">
+            <summary>
+            Delete exam by id
+            </summary>
+            <param name="id">Exam id</param>
+            <returns>True if deleted successfully</returns>
+        </member>
+        <member name="M:SpringExam.Services.Interfaces.IExamService.DeleteExamByNumberAsync(System.Int32)">
+            <summary>
+            Delete exam by number and reorder remaining exams
+            </summary>
+            <param name="number">Exam number</param>
+            <returns>True if deleted successfully</returns>
+        </member>
+        <member name="M:SpringExam.Services.Interfaces.IExamService.GetExamCountAsync">
+            <summary>
+            Get total count of exams
+            </summary>
+            <returns>Total count of exams</returns>
+        </member>
+        <member name="T:SpringExam.Services.MongoExamService">
+            <summary>
+            MongoDB implementation of Exam service
+            </summary>
+        </member>
+        <member name="M:SpringExam.Services.MongoExamService.GetAllExamsAsync">
+            <summary>
+            Get all exams sorted by number
+            </summary>
+        </member>
+        <member name="M:SpringExam.Services.MongoExamService.GetExamByIdAsync(System.String)">
+            <summary>
+            Get exam by id
+            </summary>
+        </member>
+        <member name="M:SpringExam.Services.MongoExamService.GetExamByNumberAsync(System.Int32)">
+            <summary>
+            Get exam by number
+            </summary>
+        </member>
+        <member name="M:SpringExam.Services.MongoExamService.CreateExamAsync(SpringExam.Dtos.CreateExamDto)">
+            <summary>
+            Create a new exam
+            </summary>
+        </member>
+        <member name="M:SpringExam.Services.MongoExamService.UpdateExamAsync(System.String,SpringExam.Dtos.UpdateExamDto)">
+            <summary>
+            Update an existing exam
+            </summary>
+        </member>
+        <member name="M:SpringExam.Services.MongoExamService.DeleteExamAsync(System.String)">
+            <summary>
+            Delete exam by id
+            </summary>
+        </member>
+        <member name="M:SpringExam.Services.MongoExamService.DeleteExamByNumberAsync(System.Int32)">
+            <summary>
+            Delete exam by number and reorder remaining exams
+            </summary>
+        </member>
+        <member name="M:SpringExam.Services.MongoExamService.GetExamCountAsync">
+            <summary>
+            Get total count of exams
+            </summary>
+        </member>
+        <member name="T:SpringExam.Validators.CreateExamDtoValidator">
+            <summary>
+            Validator for CreateExamDto
+            </summary>
+        </member>
+        <member name="T:SpringExam.Validators.UpdateExamDtoValidator">
+            <summary>
+            Validator for UpdateExamDto
+            </summary>
+        </member>
+    </members>
+</doc>
